@@ -6,39 +6,225 @@
 <title>Withdraw - BD JOB platform</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#edf4ff;color:#09265c;padding-bottom:90px}
-.header{background:linear-gradient(120deg,#06358f,#0871ed);color:white;text-align:center;padding:18px;border-bottom:6px solid #ffcf00;border-radius:0 0 25px 25px}
-.header h1{font-size:27px}.header span{color:#ffdc00}
-.header p{letter-spacing:3px;font-weight:bold;margin-top:5px}
-.back{display:block;margin:14px;padding:16px;background:#0751bd;color:white;text-decoration:none;border-radius:13px;font-size:22px;font-weight:bold}
-.balance{margin:14px;padding:20px 10px;background:#082968;color:white;border-radius:20px;display:flex;justify-content:space-around;text-align:center}
-.balance h2{color:#ffdb00;margin-top:8px;font-size:25px}
-.bonus{background:#fff3c0;margin:14px;padding:17px;border-radius:17px;text-align:center;border:2px solid #ffcf00}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+body{
+ background:#edf4ff;
+ color:#09265c;
+ padding-bottom:95px;
+}
+.header{
+ background:linear-gradient(120deg,#06358f,#0871ed);
+ color:white;
+ text-align:center;
+ padding:18px;
+ border-bottom:6px solid #ffcf00;
+ border-radius:0 0 25px 25px;
+}
+.header h1{font-size:27px}
+.header span{color:#ffdc00}
+.header p{
+ letter-spacing:3px;
+ font-weight:bold;
+ margin-top:5px;
+}
+.back{
+ display:block;
+ margin:14px;
+ padding:16px;
+ background:#0751bd;
+ color:white;
+ text-decoration:none;
+ border-radius:13px;
+ font-size:22px;
+ font-weight:bold;
+}
+.balance{
+ margin:14px;
+ padding:20px 10px;
+ background:#082968;
+ color:white;
+ border-radius:20px;
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+}
+.balance h2{
+ color:#ffdb00;
+ margin-top:8px;
+ font-size:25px;
+}
+.bonus{
+ background:#fff3c0;
+ margin:14px;
+ padding:17px;
+ border-radius:17px;
+ text-align:center;
+ border:2px solid #ffcf00;
+}
 .bonus h2{color:#a34b00;margin-bottom:10px}
-.bonus button{background:#eeb500;color:#17264a;border:0;padding:12px 25px;border-radius:25px;font-size:17px;font-weight:bold}
-.container{background:white;margin:14px;padding:17px;border-radius:23px;box-shadow:0 3px 12px #0001}
-.heading{font-size:23px;font-weight:bold;margin-bottom:20px}
-.field-title{font-size:18px;font-weight:bold;margin:20px 0 12px}
-input{width:100%;padding:15px;border:2px solid #cbd5e1;border-radius:14px;font-size:18px;outline:none}
+.bonus button{
+ background:#eeb500;
+ color:#17264a;
+ border:0;
+ padding:12px 25px;
+ border-radius:25px;
+ font-size:17px;
+ font-weight:bold;
+}
+.container{
+ background:white;
+ margin:14px;
+ padding:17px;
+ border-radius:23px;
+ box-shadow:0 3px 12px #0001;
+}
+.heading{
+ font-size:23px;
+ font-weight:bold;
+ margin-bottom:20px;
+}
+.field-title{
+ font-size:18px;
+ font-weight:bold;
+ margin:20px 0 12px;
+}
+input{
+ width:100%;
+ padding:15px;
+ border:2px solid #cbd5e1;
+ border-radius:14px;
+ font-size:18px;
+ outline:none;
+}
 input:focus{border-color:#0871ed}
-.methods,.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.method,.amount{border:2px solid #d5ddeb;border-radius:15px;padding:13px 3px;text-align:center;background:#f8faff;cursor:pointer;font-weight:bold}
-.method .logo{font-size:34px;display:block;margin-bottom:7px}
-.method.active{border:3px solid #0871ed;background:#e0efff;color:#0756b9}
+
+.methods,.amounts{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+}
+.method,.amount{
+ border:2px solid #d5ddeb;
+ border-radius:15px;
+ padding:13px 3px;
+ text-align:center;
+ background:#f8faff;
+ cursor:pointer;
+ font-weight:bold;
+}
+.method .logo{
+ font-size:34px;
+ display:block;
+ margin-bottom:7px;
+}
+.method.active{
+ border:3px solid #0871ed;
+ background:#e0efff;
+ color:#0756b9;
+}
 .amount{font-size:18px}
-.amount.active{background:#082968;color:white;border:3px solid #ffce00}
-.info{background:#e0efff;padding:14px;border-radius:15px;margin-top:18px;line-height:1.8;font-size:16px}
-.withdraw-btn{width:100%;padding:17px;margin-top:20px;border:2px solid #ffb900;border-radius:40px;background:linear-gradient(90deg,#ffdc00,#ffae00);font-size:22px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6;cursor:not-allowed}
-.history-title{background:#092968;color:white;padding:15px;font-size:20px;font-weight:bold}
-.history-item{padding:15px 8px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
-.status{background:#d5f6df;color:#078c35;padding:7px 10px;border-radius:20px;font-size:13px}
-.pending{background:#fff0c4;color:#986100}
-.empty{text-align:center;padding:22px;color:#777}
-.bottom{position:fixed;bottom:0;left:0;width:100%;background:#06265e;border-top:5px solid #0871ed;display:flex;justify-content:space-around;padding:11px 2px;z-index:10}
-.bottom a{text-align:center;color:white;text-decoration:none;font-size:14px;flex:1}
-.bottom span{display:block;font-size:27px;margin-bottom:5px}
+.amount.active{
+ background:#082968;
+ color:white;
+ border:3px solid #ffce00;
+}
+.info{
+ background:#e0efff;
+ padding:14px;
+ border-radius:15px;
+ margin-top:18px;
+ line-height:1.8;
+ font-size:16px;
+}
+.withdraw-btn{
+ width:100%;
+ padding:17px;
+ margin-top:20px;
+ border:2px solid #ffb900;
+ border-radius:40px;
+ background:linear-gradient(90deg,#ffdc00,#ffae00);
+ font-size:22px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+}
+.success-message{
+ display:none;
+ background:#e1f8e8;
+ color:#087b32;
+ padding:20px 12px;
+ margin-top:18px;
+ border-radius:15px;
+ text-align:center;
+ font-size:18px;
+ font-weight:bold;
+ line-height:2;
+ border:2px solid #27b85c;
+}
+.history-title{
+ background:#092968;
+ color:white;
+ padding:15px;
+ font-size:20px;
+ font-weight:bold;
+}
+.history-item{
+ padding:15px 8px;
+ border-bottom:1px solid #ddd;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:7px;
+ flex-wrap:wrap;
+}
+.status{
+ background:#d5f6df;
+ color:#078c35;
+ padding:7px 10px;
+ border-radius:20px;
+ font-size:13px;
+}
+.pending{
+ background:#fff0c4;
+ color:#986100;
+}
+.empty{
+ text-align:center;
+ padding:22px;
+ color:#777;
+}
+.bottom{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ background:#06265e;
+ border-top:5px solid #0871ed;
+ display:flex;
+ justify-content:space-around;
+ padding:11px 2px;
+ z-index:10;
+}
+.bottom a{
+ text-align:center;
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+ flex:1;
+}
+.bottom span{
+ display:block;
+ font-size:27px;
+ margin-bottom:5px;
+}
 .bottom .selected{color:#ffdc00}
 </style>
 </head>
@@ -46,16 +232,20 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <body>
 
 <div class="header">
-<h1>BD <span>JOB</span> platform</h1>
-<p>Work · Learn · Earn</p>
+ <h1>BD <span>JOB</span> platform</h1>
+ <p>Work · Learn · Earn</p>
 </div>
 
 <a href="index.html" class="back">← Withdraw</a>
 
 <div class="balance">
- <div>👛 আপনার ব্যালেন্স<h2 id="balance">৳ 0</h2></div>
+ <div>
+  👛 আপনার ব্যালেন্স
+  <h2 id="balance">৳ 0</h2>
+ </div>
  <div style="border-left:2px solid white;padding-left:14px">
- 🎁 রেজিস্ট্রেশন বোনাস<h2>৳ 500</h2>
+  🎁 রেজিস্ট্রেশন বোনাস
+  <h2>৳ 500</h2>
  </div>
 </div>
 
@@ -63,65 +253,137 @@ button:disabled{opacity:.6;cursor:not-allowed}
  <h2>🎁 রেজিস্ট্রেশন বোনাস ৳৫০০</h2>
  <p id="bonusText">আপনার বোনাস গ্রহণ করুন</p>
  <br>
- <button id="bonusBtn" onclick="claimBonus()">বোনাস গ্রহণ করুন</button>
+ <button id="bonusBtn" onclick="claimBonus()">
+ বোনাস গ্রহণ করুন
+ </button>
 </div>
 
 <div class="container">
-<div class="heading">➤ উইথড্র করুন</div>
 
-<div class="field-title">আপনার টাকা নেওয়ার নম্বর দিন</div>
-<input type="tel" id="phone" maxlength="11" placeholder="01XXXXXXXXX">
+ <div class="heading">➤ উইথড্র করুন</div>
 
-<div class="field-title">💳 পেমেন্ট মেথড নির্বাচন করুন</div>
-
-<div class="methods">
- <div class="method active" onclick="selectMethod(this,'বিকাশ')">
- <span class="logo">💗</span>বিকাশ
+ <div class="field-title">
+ আপনার টাকা নেওয়ার নম্বর দিন
  </div>
- <div class="method" onclick="selectMethod(this,'নগদ')">
- <span class="logo">🟠</span>নগদ
+
+ <input
+  type="tel"
+  id="phone"
+  maxlength="11"
+  placeholder="01XXXXXXXXX"
+ >
+
+ <div class="field-title">
+ 💳 পেমেন্ট মেথড নির্বাচন করুন
  </div>
- <div class="method" onclick="selectMethod(this,'SureCash')">
- <span class="logo">🔵</span>SureCash
+
+ <div class="methods">
+
+  <div class="method active"
+   onclick="selectMethod(this,'বিকাশ')">
+   <span class="logo">💗</span>
+   বিকাশ
+  </div>
+
+  <div class="method"
+   onclick="selectMethod(this,'নগদ')">
+   <span class="logo">🟠</span>
+   নগদ
+  </div>
+
+  <div class="method"
+   onclick="selectMethod(this,'SureCash')">
+   <span class="logo">🔵</span>
+   SureCash
+  </div>
+
  </div>
-</div>
 
-<div class="field-title">🪙 উত্তোলনের পরিমাণ নির্বাচন করুন</div>
+ <div class="field-title">
+ 🪙 উত্তোলনের পরিমাণ নির্বাচন করুন
+ </div>
 
-<div class="amounts">
- <div class="amount" onclick="selectAmount(this,100)">৳ 100</div>
- <div class="amount" onclick="selectAmount(this,300)">৳ 300</div>
- <div class="amount" onclick="selectAmount(this,500)">৳ 500</div>
- <div class="amount" onclick="selectAmount(this,1000)">৳ 1,000</div>
-</div>
+ <div class="amounts">
 
-<div class="info">
-ℹ️ সর্বনিম্ন উত্তোলন: ৳ 100<br>
-প্রতি উত্তোলনে সর্বোচ্চ: ৳ 25,000
-</div>
+  <div class="amount"
+   onclick="selectAmount(this,100)">
+   ৳ 100
+  </div>
 
-<button class="withdraw-btn" id="withdrawBtn" onclick="withdraw()">
-➤ উইথড্র করুন
-</button>
+  <div class="amount"
+   onclick="selectAmount(this,300)">
+   ৳ 300
+  </div>
+
+  <div class="amount"
+   onclick="selectAmount(this,500)">
+   ৳ 500
+  </div>
+
+  <div class="amount"
+   onclick="selectAmount(this,1000)">
+   ৳ 1,000
+  </div>
+
+ </div>
+
+ <div class="info">
+ ℹ️ সর্বনিম্ন উত্তোলন: ৳ 100<br>
+ প্রতি উত্তোলনে সর্বোচ্চ: ৳ 25,000
+ </div>
+
+ <button class="withdraw-btn"
+ id="withdrawBtn"
+ onclick="withdraw()">
+ ➤ উত্তোলন করুন
+ </button>
+
+ <div class="success-message" id="withdrawMessage">
+  <div style="font-size:35px">✅</div>
+  আপনার উত্তোলনের আবেদন গ্রহণ করা হয়েছে।<br>
+  ২৪ ঘন্টার ভিতরে টাকা দেওয়া হবে।<br>
+  আপনি নিশ্চিন্ত থাকুন।
+ </div>
+
 </div>
 
 <div class="container" style="padding:0;overflow:hidden">
-<div class="history-title">◷ সাম্প্রতিক উত্তোলন</div>
-<div id="history">
-<div class="empty">লোড হচ্ছে...</div>
-</div>
+
+ <div class="history-title">
+  ◷ সাম্প্রতিক উত্তোলন
+ </div>
+
+ <div id="history">
+  <div class="empty">লোড হচ্ছে...</div>
+ </div>
+
 </div>
 
 <div class="bottom">
-<a href="index.html"><span>🏠</span>হোম</a>
-<a href="offer.html"><span>🎁</span>অফার</a>
-<a href="network.html"><span>👥</span>আমার নেটওয়ার্ক</a>
-<a href="withdraw.html" class="selected"><span>💳</span>আয়</a>
+
+ <a href="index.html">
+  <span>🏠</span>হোম
+ </a>
+
+ <a href="offer.html">
+  <span>🎁</span>অফার
+ </a>
+
+ <a href="network.html">
+  <span>👥</span>আমার নেটওয়ার্ক
+ </a>
+
+ <a href="withdraw.html" class="selected">
+  <span>💳</span>আয়
+ </a>
+
 </div>
 
 <script type="module">
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+import {
+ initializeApp
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
 
 import {
  getAuth,
@@ -155,37 +417,161 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const functions = getFunctions(app);
+const functions = getFunctions(app,"us-central1");
 
-const authReady = setPersistence(auth,browserLocalPersistence);
+const authReady = setPersistence(
+ auth,
+ browserLocalPersistence
+);
 
-const initializeAccount = httpsCallable(functions,"initializeAccount");
-const claimBonusFunction = httpsCallable(functions,"claimBonus");
-const requestWithdrawal = httpsCallable(functions,"requestWithdrawal");
+const initializeAccount =
+ httpsCallable(functions,"initializeAccount");
+
+const claimBonusFunction =
+ httpsCallable(functions,"claimBonus");
+
+const requestWithdrawal =
+ httpsCallable(functions,"requestWithdrawal");
 
 let currentUser = null;
 let selectedMethod = "বিকাশ";
 let selectedAmount = 0;
 let historyUnsubscribe = null;
 
+function money(amount){
+ return "৳ " +
+ Number(amount || 0).toLocaleString("en-IN");
+}
+
 window.selectMethod = function(element,method){
- document.querySelectorAll(".method").forEach(x=>x.classList.remove("active"));
+
+ document.querySelectorAll(".method").forEach(x=>{
+  x.classList.remove("active");
+ });
+
  element.classList.add("active");
  selectedMethod = method;
+
 };
 
 window.selectAmount = function(element,amount){
- document.querySelectorAll(".amount").forEach(x=>x.classList.remove("active"));
+
+ document.querySelectorAll(".amount").forEach(x=>{
+  x.classList.remove("active");
+ });
+
  element.classList.add("active");
  selectedAmount = amount;
+
 };
 
-function money(amount){
- return "৳ " + Number(amount || 0).toLocaleString("en-IN");
-}
+window.claimBonus = async function(){
 
-async function loadHistory(uid){
- if(historyUnsubscribe) historyUnsubscribe();
+ if(!currentUser){
+  alert("আগে লগইন করুন");
+  return;
+ }
+
+ const btn = document.getElementById("bonusBtn");
+ btn.disabled = true;
+
+ try{
+
+  const result = await claimBonusFunction({});
+
+  document.getElementById("balance").textContent =
+   money(result.data.balance);
+
+  document.getElementById("bonusText").textContent =
+   "আপনার বোনাস গ্রহণ করা হয়েছে";
+
+  btn.textContent = "বোনাস গ্রহণ সম্পন্ন";
+
+  alert("অভিনন্দন! ৳৫০০ আপনার ব্যালেন্সে যোগ হয়েছে।");
+
+ }catch(error){
+
+  alert(error.message || "বোনাস গ্রহণ করা যায়নি");
+
+  btn.disabled = false;
+
+ }
+
+};
+
+window.withdraw = async function(){
+
+ if(!currentUser){
+  alert("আগে লগইন করুন");
+  return;
+ }
+
+ const phone =
+  document.getElementById("phone").value.trim();
+
+ if(!/^01[3-9]\d{8}$/.test(phone)){
+  alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন");
+  return;
+ }
+
+ if(![100,300,500,1000].includes(selectedAmount)){
+  alert("উত্তোলনের পরিমাণ নির্বাচন করুন");
+  return;
+ }
+
+ const btn = document.getElementById("withdrawBtn");
+
+ btn.disabled = true;
+
+ document.getElementById("withdrawMessage").style.display =
+  "none";
+
+ try{
+
+  const result = await requestWithdrawal({
+
+   phone:phone,
+   method:selectedMethod,
+   amount:selectedAmount
+
+  });
+
+  document.getElementById("balance").textContent =
+   money(result.data.balance);
+
+  document.getElementById("phone").value = "";
+
+  selectedAmount = 0;
+
+  document.querySelectorAll(".amount").forEach(x=>{
+   x.classList.remove("active");
+  });
+
+  document.getElementById("withdrawMessage").style.display =
+   "block";
+
+  document.getElementById("withdrawMessage").scrollIntoView({
+   behavior:"smooth",
+   block:"center"
+  });
+
+ }catch(error){
+
+  alert(error.message || "উত্তোলনের আবেদন জমা হয়নি");
+
+ }finally{
+
+  btn.disabled = false;
+
+ }
+
+};
+
+function loadHistory(uid){
+
+ if(historyUnsubscribe){
+  historyUnsubscribe();
+ }
 
  const q = query(
   collection(db,"withdrawals"),
@@ -193,11 +579,13 @@ async function loadHistory(uid){
  );
 
  historyUnsubscribe = onSnapshot(q,snapshot=>{
+
   const history = document.getElementById("history");
   history.innerHTML = "";
 
   if(snapshot.empty){
-   history.innerHTML='<div class="empty">এখনো কোনো উত্তোলন নেই</div>';
+   history.innerHTML =
+    '<div class="empty">এখনো কোনো উত্তোলন নেই</div>';
    return;
   }
 
@@ -208,120 +596,96 @@ async function loadHistory(uid){
   });
 
   docs.forEach(doc=>{
-   const d=doc.data();
-   const item=document.createElement("div");
-   item.className="history-item";
 
-   const amount=document.createElement("b");
-   amount.textContent=money(d.amount);
+   const d = doc.data();
 
-   const method=document.createElement("span");
-   method.textContent=d.method;
+   const item = document.createElement("div");
+   item.className = "history-item";
 
-   const phone=document.createElement("span");
-   phone.textContent=d.phone;
+   const amount = document.createElement("b");
+   amount.textContent = money(d.amount);
 
-   const status=document.createElement("span");
-   status.className="status "+(d.status==="pending"?"pending":"");
-   status.textContent=
-    d.status==="pending"?"অপেক্ষমাণ":
-    d.status==="approved"?"অনুমোদিত":
-    d.status==="rejected"?"বাতিল":"প্রক্রিয়াধীন";
+   const method = document.createElement("span");
+   method.textContent = d.method;
+
+   const phone = document.createElement("span");
+   phone.textContent = d.phone;
+
+   const status = document.createElement("span");
+
+   status.className =
+    "status " +
+    (d.status==="pending" ? "pending" : "");
+
+   status.textContent =
+    d.status==="pending" ? "অপেক্ষমাণ" :
+    d.status==="approved" ? "অনুমোদিত" :
+    d.status==="rejected" ? "বাতিল" :
+    "প্রক্রিয়াধীন";
 
    item.append(amount,method,phone,status);
+
    history.appendChild(item);
+
   });
 
  },error=>{
+
   console.error(error);
-  document.getElementById("history").textContent="হিস্টোরি লোড করা যায়নি";
+
+  document.getElementById("history").textContent =
+   "হিস্টোরি লোড করা যায়নি";
+
  });
+
 }
-
-window.claimBonus = async function(){
- if(!currentUser) return alert("আগে লগইন করুন");
-
- const btn=document.getElementById("bonusBtn");
- btn.disabled=true;
-
- try{
-  const result=await claimBonusFunction({});
-  document.getElementById("balance").textContent=money(result.data.balance);
-  document.getElementById("bonusText").textContent="আপনার বোনাস গ্রহণ করা হয়েছে";
-  btn.textContent="বোনাস গ্রহণ সম্পন্ন";
-  alert("অভিনন্দন! ৳৫০০ আপনার ব্যালেন্সে যোগ হয়েছে।");
- }catch(error){
-  alert(error.message || "বোনাস গ্রহণ করা যায়নি");
-  btn.disabled=false;
- }
-};
-
-window.withdraw = async function(){
- if(!currentUser) return alert("আগে লগইন করুন");
-
- const phone=document.getElementById("phone").value.trim();
-
- if(!/^01[3-9]\d{8}$/.test(phone)){
-  return alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন");
- }
-
- if(![100,300,500,1000].includes(selectedAmount)){
-  return alert("উত্তোলনের পরিমাণ নির্বাচন করুন");
- }
-
- const btn=document.getElementById("withdrawBtn");
- btn.disabled=true;
-
- try{
-  const result=await requestWithdrawal({
-   phone,
-   method:selectedMethod,
-   amount:selectedAmount
-  });
-
-  document.getElementById("balance").textContent=money(result.data.balance);
-  document.getElementById("phone").value="";
-  selectedAmount=0;
-
-  document.querySelectorAll(".amount").forEach(x=>x.classList.remove("active"));
-
-  alert("আপনার উত্তোলনের আবেদন জমা হয়েছে।");
- }catch(error){
-  alert(error.message || "উত্তোলনের আবেদন জমা হয়নি");
- }finally{
-  btn.disabled=false;
- }
-};
 
 await authReady;
 
 onAuthStateChanged(auth,async user=>{
+
  if(!user){
-  alert("আপনার অ্যাকাউন্টে লগইন করুন");
-  location.href="login.html";
+
+  location.href = "login.html";
   return;
+
  }
 
- currentUser=user;
+ currentUser = user;
 
  try{
-  const result=await initializeAccount({});
-  document.getElementById("balance").textContent=money(result.data.balance);
 
-  const claimed=result.data.bonusClaimed;
-  if(claimed){
-   document.getElementById("bonusText").textContent="আপনি ইতিমধ্যে বোনাস গ্রহণ করেছেন";
-   const btn=document.getElementById("bonusBtn");
-   btn.textContent="বোনাস গ্রহণ সম্পন্ন";
-   btn.disabled=true;
+  const result = await initializeAccount({});
+
+  document.getElementById("balance").textContent =
+   money(result.data.balance);
+
+  if(result.data.bonusClaimed){
+
+   document.getElementById("bonusText").textContent =
+    "আপনি ইতিমধ্যে বোনাস গ্রহণ করেছেন";
+
+   const btn = document.getElementById("bonusBtn");
+
+   btn.textContent = "বোনাস গ্রহণ সম্পন্ন";
+   btn.disabled = true;
+
   }
 
   loadHistory(user.uid);
+
  }catch(error){
+
+  console.error("Account loading error:",error);
+
   alert("অ্যাকাউন্ট লোড করা যায়নি: "+error.message);
+
  }
+
 });
 
 </script>
+
 </body>
 </html>
+
