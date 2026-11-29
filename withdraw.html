@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD JOB - Withdraw</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#edf3ff;color:#09265c;padding-bottom:90px}
+.header{
+ background:linear-gradient(120deg,#06358f,#0871ed);
+ color:white;text-align:center;padding:18px;
+ border-bottom:6px solid #ffcf00;
+ border-radius:0 0 25px 25px
+}
+.header h1{font-size:27px}
+.header span{color:#ffdc00}
+.header p{letter-spacing:3px;font-weight:bold;margin-top:5px}
+
+.back{
+ display:block;margin:14px;padding:16px;
+ background:#0751bd;color:white;text-decoration:none;
+ border-radius:13px;font-size:22px;font-weight:bold
+}
+.balance{
+ margin:14px;padding:20px 10px;
+ background:#082968;color:white;border-radius:20px;
+ display:flex;justify-content:space-around;text-align:center;
+ box-shadow:0 4px 10px #0002
+}
+.balance h2{color:#ffdb00;margin-top:8px;font-size:25px}
+.balance .bonus{color:#23e34d}
+.container{
+ background:white;margin:14px;padding:17px;
+ border-radius:23px;box-shadow:0 3px 12px #0001
+}
+.heading{font-size:23px;font-weight:bold;margin-bottom:20px}
+.field-title{font-size:18px;font-weight:bold;margin:20px 0 12px}
+input{
+ width:100%;padding:15px;border:2px solid #cbd5e1;
+ border-radius:14px;font-size:18px;outline:none
+}
+input:focus{border-color:#0871ed}
+
+.methods,.amounts{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:9px
+}
+.method,.amount{
+ border:2px solid #d5ddeb;border-radius:15px;
+ padding:13px 3px;text-align:center;
+ background:#f8faff;cursor:pointer;font-weight:bold;
+ transition:.2s
+}
+.method .logo{font-size:34px;display:block;margin-bottom:7px}
+.method.active{
+ border:3px solid #0871ed;background:#e0efff;color:#0756b9
+}
+.amount{font-size:18px}
+.amount.active{
+ background:#082968;color:white;border:3px solid #ffce00
+}
+.info{
+ background:#e0efff;padding:14px;border-radius:15px;
+ margin-top:18px;line-height:1.8;font-size:16px
+}
+.withdraw-btn{
+ width:100%;padding:17px;margin-top:20px;
+ border:2px solid #ffb900;border-radius:40px;
+ background:linear-gradient(90deg,#ffdc00,#ffae00);
+ font-size:22px;font-weight:bold;cursor:pointer
+}
+.withdraw-btn:active{transform:scale(.98)}
+
+.history-title{
+ background:#092968;color:white;padding:15px;
+ font-size:20px;font-weight:bold
+}
+.history-item{
+ padding:15px 8px;border-bottom:1px solid #ddd;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:7px;flex-wrap:wrap
+}
+.status{
+ background:#d5f6df;color:#078c35;
+ padding:7px 10px;border-radius:20px;font-size:13px
+}
+.empty{text-align:center;padding:22px;color:#777}
+
+.bottom{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#06265e;border-top:5px solid #0871ed;
+ display:flex;justify-content:space-around;
+ padding:11px 2px;z-index:10
+}
+.bottom a{
+ text-align:center;color:white;text-decoration:none;
+ font-size:14px;flex:1
+}
+.bottom span{display:block;font-size:27px;margin-bottom:5px}
+.bottom a:active{background:#174b9b}
+.bottom .selected{color:#ffdc00}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>BD <span>JOB</span> platform</h1>
+<p>Work · Learn · Earn</p>
+</div>
+
+<a href="javascript:history.back()" class="back">← Withdraw</a>
+
+<div class="balance">
+<div>
+আপনার ব্যালেন্স
+<h2 id="balance">৳ 2,850</h2>
+</div>
+<div style="border-left:2px solid white;padding-left:14px">
+রেফার বোনাস
+<h2 class="bonus">৳ 500</h2>
+</div>
+</div>
+
+<div class="container">
+
+<div class="heading">➤ উইথড্র করুন</div>
+
+<div class="field-title">আপনার টাকা নেওয়ার নম্বর দিন</div>
+<input type="tel" id="phone" maxlength="11"
+placeholder="01XXXXXXXXX">
+
+<div class="field-title">💳 পেমেন্ট মেথড নির্বাচন করুন</div>
+
+<div class="methods">
+
+<div class="method active" onclick="selectMethod(this,'বিকাশ')">
+<span class="logo">💗</span>বিকাশ
+</div>
+
+<div class="method" onclick="selectMethod(this,'নগদ')">
+<span class="logo">🟠</span>নগদ
+</div>
+
+<div class="method" onclick="selectMethod(this,'SureCash')">
+<span class="logo">🔵</span>SureCash
+</div>
+
+</div>
+
+<div class="field-title">🪙 উত্তোলনের পরিমাণ নির্বাচন করুন</div>
+
+<div class="amounts">
+
+<div class="amount" onclick="selectAmount(this,100)">৳ 100</div>
+<div class="amount" onclick="selectAmount(this,300)">৳ 300</div>
+<div class="amount" onclick="selectAmount(this,600)">৳ 600</div>
+<div class="amount" onclick="selectAmount(this,1000)">৳ 1,000</div>
+<div class="amount" onclick="selectAmount(this,2000)">৳ 2,000</div>
+<div class="amount" onclick="selectAmount(this,6000)">৳ 6,000</div>
+
+</div>
+
+<div class="info">
+ℹ️ সর্বনিম্ন উত্তোলন: ৳ 100<br>
+প্রতি উত্তোলনে সর্বোচ্চ: ৳ 25,000
+</div>
+
+<button class="withdraw-btn" onclick="withdraw()">
+➤ উইথড্র করুন
+</button>
+
+</div>
+
+<div class="container" style="padding:0;overflow:hidden">
+
+<div class="history-title">◷ সাম্প্রতিক উত্তোলন</div>
+
+<div id="history">
+<div class="empty">এখনো কোনো উত্তোলন নেই</div>
+</div>
+
+</div>
+
+<div class="bottom">
+
+<a href="index.html">
+<span>🏠</span>হোম
+</a>
+
+<a href="offer.html">
+<span>🎁</span>অফার
+</a>
+
+<a href="network.html">
+<span>👥</span>আমার নেটওয়ার্ক
+</a>
+
+<a href="withdraw.html" class="selected">
+<span>💳</span>আয়
+</a>
+
+</div>
+
+<script>
+
+let selectedMethod = "বিকাশ";
+let selectedAmount = 0;
+
+// Demo balance
+let userBalance = 2850;
+
+function selectMethod(element,method){
+
+ document.querySelectorAll(".method").forEach(item=>{
+  item.classList.remove("active");
+ });
+
+ element.classList.add("active");
+ selectedMethod = method;
+
+}
+
+function selectAmount(element,amount){
+
+ document.querySelectorAll(".amount").forEach(item=>{
+  item.classList.remove("active");
+ });
+
+ element.classList.add("active");
+ selectedAmount = amount;
+
+}
+
+function withdraw(){
+
+ let phone = document.getElementById("phone").value.trim();
+
+ if(!/^01[3-9]\d{8}$/.test(phone)){
+  alert("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন");
+  return;
+ }
+
+ if(selectedAmount === 0){
+  alert("টাকার পরিমাণ নির্বাচন করুন");
+  return;
+ }
+
+ if(selectedAmount < 100 || selectedAmount > 25000){
+  alert("উত্তোলনের পরিমাণ সঠিক নয়");
+  return;
+ }
+
+ if(selectedAmount > userBalance){
+  alert("আপনার পর্যাপ্ত ব্যালেন্স নেই!");
+  return;
+ }
+
+ // Demo request only
+ let confirmRequest = confirm(
+  "আপনার উত্তোলনের তথ্য:\n\n"+
+  "মেথড: "+selectedMethod+
+  "\nনম্বর: "+phone+
+  "\nপরিমাণ: ৳"+selectedAmount+
+  "\n\nআবেদনটি ডেমো হিসেবে দেখাবেন?"
+ );
+
+ if(!confirmRequest)return;
+
+ // Demo history
+ let history = document.getElementById("history");
+
+ if(history.querySelector(".empty")){
+  history.innerHTML="";
+ }
+
+ let item = document.createElement("div");
+ item.className="history-item";
+
+ let amount = document.createElement("b");
+ amount.textContent="৳ "+selectedAmount;
+
+ let method = document.createElement("span");
+ method.textContent=selectedMethod;
+
+ let status = document.createElement("span");
+ status.className="status";
+ status.textContent="ডেমো আবেদন";
+
+ item.append(amount,method,status);
+ history.prepend(item);
+
+ alert("ডেমো আবেদন তৈরি হয়েছে। বাস্তব উত্তোলন এখনো সার্ভারের সঙ্গে যুক্ত নয়।");
+
+ // Reset form
+ document.getElementById("phone").value="";
+ selectedAmount=0;
+
+ document.querySelectorAll(".amount").forEach(el=>{
+  el.classList.remove("active");
+ });
+
+}
+
+</script>
+
+</body>
+</html>
